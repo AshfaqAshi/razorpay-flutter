@@ -1,16 +1,9 @@
+plugins {
+    id "com.android.library"
+}
+
 group 'com.razorpay.razorpay_flutter'
 version '1.1.4'
-
-buildscript {
-    repositories {
-        mavenCentral()
-        google()
-    }
-
-    dependencies {
-        classpath 'com.android.tools.build:gradle:3.2.1'
-    }
-}
 
 rootProject.allprojects {
     repositories {
@@ -19,9 +12,8 @@ rootProject.allprojects {
     }
 }
 
-apply plugin: 'com.android.library'
-
 android {
+    namespace "com.razorpay.razorpay_flutter"
     compileSdkVersion 31
 
     defaultConfig {
@@ -31,9 +23,10 @@ android {
     lintOptions {
         disable 'InvalidPackage'
     }
-    dependencies {
-        implementation fileTree(dir: 'libs', include: ['*.jar'])
-        api 'com.razorpay:checkout:1.6.+'
-        implementation 'com.google.code.gson:gson:2.8.8'
-    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    api 'com.razorpay:checkout:1.6.+'
+    implementation 'com.google.code.gson:gson:2.8.8'
 }
